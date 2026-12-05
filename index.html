@@ -4,41 +4,47 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Panda Labs is developing an 18-nozzle 3D printer concept for faster, cleaner multi-material printing.">
+  <meta name="description" content="Panda Labs is exploring complete desktop 3D printer design, from frame and motion systems to an 18-nozzle multi-material platform.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
-  <title>Panda Labs | 18-Nozzle 3D Printing</title>
+  <title>Panda Labs | Desktop 3D Printer Engineering</title>
   <style>
     :root {
-      --ink: #07110d;
+      color-scheme: light;
+      --ink: #102019;
       --paper: #ffffff;
-      --white: #ffffff;
+      --surface: #f5f9f6;
       --green: #57d68b;
-      --green-bright: #79e6a4;
       --green-dark: #176b45;
+      --green-deep: #104b32;
       --line: #dce8df;
-      --muted: #617067;
-      --display: 1120px;
+      --muted: #5d6c63;
+      --display: 1160px;
+      --radius: 1.1rem;
+      --shadow: 0 22px 60px rgba(16, 75, 50, .09);
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
     }
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 5.5rem;
+      scroll-padding-top: 6rem;
     }
 
     body {
       margin: 0;
-      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--ink);
       background: var(--paper);
-      line-height: 1.6;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
-    img, svg {
+    img,
+    svg {
       display: block;
       max-width: 100%;
     }
@@ -54,165 +60,167 @@
 
     .skip-link {
       position: absolute;
-      left: 1rem;
       top: -4rem;
+      left: 1rem;
       z-index: 100;
       padding: .7rem 1rem;
-      background: var(--white);
       border: 1px solid var(--line);
       border-radius: .5rem;
+      background: var(--paper);
     }
 
     .skip-link:focus {
       top: 1rem;
     }
 
-    header {
+    .site-header {
       position: sticky;
       top: 0;
       z-index: 50;
-      height: 72px;
-      color: var(--ink);
-      background: rgba(255, 255, 255, .96);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(12px);
+      height: 74px;
+      border-bottom: 1px solid rgba(220, 232, 223, .9);
+      background: rgba(255, 255, 255, .94);
+      backdrop-filter: blur(14px);
     }
 
     .nav {
-      height: 100%;
       display: flex;
+      height: 100%;
       align-items: center;
       justify-content: space-between;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: .65rem;
       color: var(--ink);
-      text-decoration: none;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 850;
       letter-spacing: .14em;
+      text-decoration: none;
     }
 
     .brand-mark {
-      width: 30px;
-      height: 30px;
       display: grid;
+      width: 34px;
+      height: 34px;
       place-items: center;
-      border: 1px solid rgba(23, 107, 69, .35);
-      border-radius: 8px;
+      border: 1px solid rgba(23, 107, 69, .3);
+      border-radius: 9px;
       color: var(--green-dark);
       background: #edf8f1;
       font-size: .72rem;
+      letter-spacing: .02em;
     }
 
-    .brand span:last-child {
+    .brand-name span:last-child {
       color: var(--green-dark);
     }
 
-    nav {
+    .main-nav {
       display: flex;
       align-items: center;
       gap: .35rem;
     }
 
-    nav a {
-      padding: .55rem .7rem;
+    .main-nav a {
+      padding: .55rem .75rem;
+      border-radius: .5rem;
       color: var(--muted);
-      text-decoration: none;
-      font-size: .88rem;
+      font-size: .9rem;
       font-weight: 650;
+      text-decoration: none;
+      transition: color .2s, background .2s;
     }
 
-    nav a:hover,
-    nav a:focus-visible {
+    .main-nav a:hover,
+    .main-nav a:focus-visible {
       color: var(--green-dark);
-    }
-
-    .nav-cta {
-      margin-left: .5rem;
-      padding: .58rem .85rem !important;
-      border: 1px solid rgba(23, 107, 69, .28);
-      border-radius: .55rem;
-      color: var(--green-dark) !important;
-      background: #f2faf5;
+      background: #f1f8f3;
     }
 
     .hero {
       position: relative;
       overflow: hidden;
-      background: var(--white);
-      color: var(--ink);
-      border-bottom: 1px solid var(--line);
       isolation: isolate;
+      border-bottom: 1px solid var(--line);
+      background: #fbfdfb;
     }
 
     .hero::before {
-      content: "";
       position: absolute;
-      inset: 0;
       z-index: -2;
+      inset: 0;
       background:
-        radial-gradient(circle at 78% 38%, rgba(87, 214, 139, .12), transparent 26%),
-        linear-gradient(135deg, #ffffff 0%, #f8fcf9 100%);
+        radial-gradient(ellipse at 82% 45%, rgba(87, 214, 139, .17), transparent 34%),
+        linear-gradient(120deg, #fff 20%, #f6fbf7 100%);
+      content: "";
     }
 
     .hero-grid {
       position: absolute;
-      inset: 0;
       z-index: -1;
-      opacity: .18;
+      inset: 0 0 0 38%;
+      opacity: .35;
       background-image:
-        linear-gradient(rgba(23, 107, 69, .12) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(23, 107, 69, .12) 1px, transparent 1px);
-      background-size: 64px 64px;
-      mask-image: linear-gradient(to right, transparent 35%, black);
+        linear-gradient(rgba(23, 107, 69, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(23, 107, 69, .08) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: linear-gradient(90deg, transparent, #000 45%, #000);
     }
 
     .hero-inner {
-      min-height: 650px;
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(380px, .95fr);
+      min-height: 650px;
+      grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr);
       align-items: center;
-      gap: 3.5rem;
+      gap: 4rem;
       padding-block: 5.5rem;
     }
 
-    .eyebrow {
+    .eyebrow,
+    .kicker {
       display: inline-flex;
       align-items: center;
-      gap: .55rem;
-      margin-bottom: 1.35rem;
+      gap: .65rem;
       color: var(--green-dark);
-      font-size: .76rem;
-      font-weight: 800;
+      font-size: .74rem;
+      font-weight: 850;
       letter-spacing: .16em;
       text-transform: uppercase;
     }
 
+    .eyebrow {
+      margin-bottom: 1.3rem;
+    }
+
     .eyebrow::before {
-      content: "";
       width: 28px;
       height: 2px;
       background: var(--green);
+      content: "";
     }
 
-    h1, h2, h3, p {
+    h1,
+    h2,
+    h3,
+    p {
       margin-top: 0;
     }
 
-    h1, h2, h3 {
+    h1,
+    h2,
+    h3 {
       line-height: 1.08;
     }
 
     h1 {
-      max-width: 760px;
-      margin-bottom: 1.35rem;
-      font-size: clamp(3.2rem, 6.3vw, 6.2rem);
-      letter-spacing: -.065em;
+      max-width: 740px;
+      margin-bottom: 1.4rem;
+      font-size: clamp(3.2rem, 6.5vw, 6rem);
       font-weight: 830;
+      letter-spacing: -.067em;
     }
 
     h1 em {
@@ -222,10 +230,10 @@
     }
 
     .hero-copy > p {
-      max-width: 620px;
+      max-width: 610px;
       margin-bottom: 2rem;
       color: #526158;
-      font-size: clamp(1.05rem, 1.5vw, 1.22rem);
+      font-size: clamp(1.05rem, 1.55vw, 1.22rem);
     }
 
     .actions {
@@ -234,115 +242,166 @@
       gap: .75rem;
     }
 
-    .btn {
-      min-height: 50px;
+    .button {
       display: inline-flex;
+      min-height: 50px;
       align-items: center;
       justify-content: center;
-      padding: .75rem 1.15rem;
-      border: 1px solid transparent;
-      border-radius: .55rem;
-      text-decoration: none;
+      padding: .75rem 1.2rem;
+      border: 1px solid var(--green-dark);
+      border-radius: .6rem;
+      background: var(--green-dark);
+      color: #fff;
       font-size: .92rem;
       font-weight: 800;
-      transition: transform .2s, background .2s;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s, background .2s;
     }
 
-    .btn:hover {
+    .button:hover {
       transform: translateY(-2px);
+      background: var(--green-deep);
+      box-shadow: 0 10px 24px rgba(23, 107, 69, .18);
     }
 
-    .btn-primary {
-      background: var(--green-dark);
-      color: var(--white);
-    }
-
-    .btn-secondary {
+    .button-secondary {
       border-color: var(--line);
+      background: #fff;
       color: var(--ink);
-      background: var(--white);
     }
 
-    .machine-stage {
+    .button-secondary:hover {
+      border-color: rgba(23, 107, 69, .35);
+      background: #f4faf6;
+      color: var(--green-dark);
+    }
+
+    /* CSS-built concept illustration: printer frame and multi-nozzle toolhead. */
+    .printer-visual {
       position: relative;
-      height: 460px;
+      display: grid;
+      min-height: 450px;
+      place-items: center;
+      overflow: hidden;
       border: 1px solid rgba(23, 107, 69, .16);
       border-radius: 1.25rem;
-      background: linear-gradient(145deg, #ffffff, #edf7f1);
-      box-shadow: 0 30px 80px rgba(23, 107, 69, .10);
-      display: grid;
-      place-items: center;
+      background: linear-gradient(145deg, #fff, #edf7f1);
+      box-shadow: var(--shadow);
+      isolation: isolate;
     }
 
-    .machine-stage::before,
-    .machine-stage::after {
-      content: "";
+    .printer-visual::before {
       position: absolute;
-      border-radius: 50%;
+      z-index: -1;
+      width: 320px;
+      height: 320px;
       border: 1px solid rgba(23, 107, 69, .12);
+      border-radius: 50%;
+      box-shadow: 0 0 0 35px rgba(23, 107, 69, .035), 0 0 0 70px rgba(23, 107, 69, .025);
+      content: "";
     }
 
-    .machine-stage::before {
-      width: 300px;
-      height: 300px;
-    }
-
-    .machine-stage::after {
-      width: 210px;
-      height: 210px;
-    }
-
-    .machine {
+    .printer-frame {
       position: relative;
-      width: 72%;
-      aspect-ratio: 1 / 1;
-      border: 2px solid rgba(23, 107, 69, .55);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background:
-        radial-gradient(circle, #dff5e7 0 14%, #eef8f2 15% 30%, #ffffff 31% 32%, transparent 33%),
-        repeating-conic-gradient(from 0deg, rgba(23, 107, 69, .45) 0deg 2deg, transparent 2deg 20deg);
-      box-shadow: 0 0 50px rgba(87, 214, 139, .12), inset 0 0 60px rgba(87, 214, 139, .08);
+      width: 61%;
+      height: 310px;
+      border: 7px solid #426b55;
+      border-bottom-width: 9px;
+      border-radius: 12px 12px 5px 5px;
+      background: linear-gradient(90deg, transparent 48%, rgba(87, 214, 139, .12) 49% 51%, transparent 52%);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 18px 35px rgba(16, 75, 50, .09);
     }
 
-    .machine-core {
-      width: 34%;
-      aspect-ratio: 1;
-      border: 8px solid var(--green-dark);
-      border-radius: 50%;
-      box-shadow: 0 0 0 12px rgba(87, 214, 139, .08);
-    }
-
-    .stage-label {
+    .frame-crossbar {
       position: absolute;
-      right: 1rem;
-      bottom: 1rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: #718078;
-      font-size: .72rem;
+      top: 22%;
+      right: -7px;
+      left: -7px;
+      height: 8px;
+      border-radius: 5px;
+      background: #527a63;
     }
 
-    .stage-label b {
-      display: block;
+    .frame-bed {
+      position: absolute;
+      right: 12%;
+      bottom: 23%;
+      left: 12%;
+      height: 10px;
+      border-radius: 5px;
+      background: #759481;
+      box-shadow: 0 12px 0 -3px rgba(23, 107, 69, .15);
+    }
+
+    .toolhead {
+      position: absolute;
+      top: calc(22% - 16px);
+      left: 40%;
+      width: 68px;
+      height: 42px;
+      border: 1px solid #78a187;
+      border-radius: 8px 8px 5px 5px;
+      background: #fff;
+      box-shadow: 0 5px 14px rgba(16, 75, 50, .13);
+    }
+
+    .toolhead::before {
+      position: absolute;
+      right: 14px;
+      bottom: -19px;
+      left: 14px;
+      height: 19px;
+      background: linear-gradient(135deg, transparent 48%, var(--green-dark) 49% 56%, transparent 57%);
+      content: "";
+    }
+
+    .toolhead::after {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: -14px 0 #9cceb0, -28px 0 #c4dfcd;
+      content: "";
+    }
+
+    .visual-caption {
+      position: absolute;
+      right: 1.2rem;
+      bottom: 1rem;
+      left: 1.2rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .7rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .visual-caption strong {
       color: var(--green-dark);
-      font-size: .95rem;
+      font-size: .84rem;
     }
 
     .spec-bar {
       border-bottom: 1px solid var(--line);
-      background: #f7faf8;
+      background: var(--surface);
     }
 
     .spec-inner {
-      min-height: 118px;
       display: grid;
+      min-height: 118px;
       grid-template-columns: repeat(3, 1fr);
       align-items: center;
     }
 
     .spec {
-      padding: 0 2.2rem;
+      padding: 0 2rem;
       border-right: 1px solid var(--line);
     }
 
@@ -357,105 +416,100 @@
     .spec strong {
       display: block;
       color: var(--green-dark);
-      font-size: 2.15rem;
+      font-size: 2rem;
       line-height: 1;
     }
 
     .spec span {
       display: block;
-      margin-top: .45rem;
+      margin-top: .5rem;
       color: var(--muted);
-      font-size: .82rem;
-      text-transform: uppercase;
+      font-size: .78rem;
       letter-spacing: .08em;
+      text-transform: uppercase;
     }
 
     section {
-      padding: 7rem 0;
-      background: var(--white);
+      padding: 6.5rem 0;
+      background: var(--paper);
     }
 
-    .section-head {
-      max-width: 700px;
-      margin-bottom: 3rem;
+    .section-heading {
+      max-width: 760px;
+      margin-bottom: 2.8rem;
     }
 
-    .section-head h2 {
+    .section-heading .kicker {
+      margin-bottom: .85rem;
+    }
+
+    .section-heading h2,
+    .copy h2 {
       margin-bottom: 1rem;
-      font-size: clamp(2.3rem, 4vw, 4rem);
-      letter-spacing: -.045em;
+      font-size: clamp(2.25rem, 4vw, 3.7rem);
+      letter-spacing: -.05em;
     }
 
-    .section-head p {
+    .section-heading p,
+    .copy p {
       color: var(--muted);
-      font-size: 1.08rem;
+      font-size: 1.04rem;
     }
 
-    .kicker {
-      display: block;
-      margin-bottom: .8rem;
-      color: var(--green-dark);
-      font-size: .72rem;
-      font-weight: 850;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-
-    .split {
+    .technology-layout {
       display: grid;
       grid-template-columns: .9fr 1.1fr;
       align-items: center;
       gap: 5rem;
     }
 
-    .visual {
+    .nozzle-visual {
       position: relative;
-      min-height: 440px;
-      border: 1px solid var(--line);
-      border-radius: 1rem;
+      display: grid;
+      min-height: 400px;
+      place-items: center;
       overflow: hidden;
-      background: #f1f7f3;
-    }
-
-    .visual-grid {
-      position: absolute;
-      inset: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background-color: #f3f8f4;
       background-image:
-        linear-gradient(rgba(23, 107, 69, .09) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(23, 107, 69, .09) 1px, transparent 1px);
-      background-size: 32px 32px;
+        linear-gradient(rgba(23, 107, 69, .075) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(23, 107, 69, .075) 1px, transparent 1px);
+      background-size: 30px 30px;
     }
 
-    .visual-center {
-      position: absolute;
-      inset: 12%;
-      border: 1px solid rgba(23, 107, 69, .35);
+    .nozzle-ring {
+      position: relative;
+      width: min(72%, 280px);
+      aspect-ratio: 1;
+      border: 2px solid rgba(23, 107, 69, .55);
       border-radius: 50%;
-      box-shadow: 0 0 0 24px rgba(23, 107, 69, .04), 0 0 0 48px rgba(23, 107, 69, .025);
+      background: repeating-conic-gradient(from 0deg, rgba(23, 107, 69, .65) 0deg 2deg, transparent 2deg 20deg);
+      box-shadow: 0 0 0 20px rgba(87, 214, 139, .08), 0 0 0 48px rgba(23, 107, 69, .035);
     }
 
-    .visual-center::before {
+    .nozzle-ring::before {
+      position: absolute;
+      inset: 37%;
+      border: 7px solid var(--green-dark);
+      border-radius: 50%;
+      background: #fff;
       content: "";
+    }
+
+    .nozzle-label {
       position: absolute;
-      inset: 22%;
-      border: 2px solid var(--green-dark);
-      border-radius: 50%;
-    }
-
-    .copy h2 {
-      margin-bottom: 1.25rem;
-      font-size: clamp(2.3rem, 4vw, 3.8rem);
-      letter-spacing: -.04em;
-    }
-
-    .copy p {
+      right: 1rem;
+      bottom: 1rem;
+      left: 1rem;
       color: var(--muted);
-      font-size: 1.05rem;
+      font-size: .75rem;
+      text-align: center;
     }
 
     .text-link {
       display: inline-flex;
-      margin-top: .5rem;
+      margin-top: .4rem;
       padding-bottom: .2rem;
       border-bottom: 1px solid var(--green-dark);
       color: var(--green-dark);
@@ -463,15 +517,60 @@
       text-decoration: none;
     }
 
-    .dark {
-      background: #f7faf8;
-      color: var(--ink);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
+    .architecture {
+      border-block: 1px solid var(--line);
+      background: var(--surface);
     }
 
-    .dark .section-head p {
+    .architecture-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .system-card {
+      min-height: 235px;
+      padding: 1.7rem;
+      border: 1px solid var(--line);
+      border-radius: .85rem;
+      background: #fff;
+      box-shadow: 0 8px 28px rgba(16, 75, 50, .035);
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+
+    .system-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(23, 107, 69, .28);
+      box-shadow: 0 18px 38px rgba(16, 75, 50, .08);
+    }
+
+    .system-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 1.45rem;
+      place-items: center;
+      border: 1px solid #d5ebdc;
+      border-radius: 12px;
+      background: #eff8f2;
+      color: var(--green-dark);
+      font-size: 1.1rem;
+      font-weight: 850;
+    }
+
+    .system-card h3 {
+      margin-bottom: .55rem;
+      font-size: 1.15rem;
+    }
+
+    .system-card p {
+      margin-bottom: 0;
       color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .approach {
+      background: #fff;
     }
 
     .feature-grid {
@@ -482,58 +581,64 @@
     }
 
     .feature {
-      min-height: 260px;
-      padding: 2rem;
+      min-height: 235px;
+      padding: 1.8rem;
       border-right: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      background: var(--white);
+      background: #fff;
     }
 
     .feature-number {
       display: block;
-      margin-bottom: 4.5rem;
+      margin-bottom: 3.6rem;
       color: var(--green-dark);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: .78rem;
+      font-size: .76rem;
+      letter-spacing: .04em;
     }
 
     .feature h3 {
-      margin-bottom: .65rem;
-      font-size: 1.35rem;
+      margin-bottom: .55rem;
+      font-size: 1.25rem;
     }
 
     .feature p {
       margin: 0;
       color: var(--muted);
-      font-size: .94rem;
+      font-size: .93rem;
+    }
+
+    .roadmap {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
     }
 
     .process {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
+      gap: 1rem;
     }
 
     .process-card {
-      position: relative;
-      padding: 2rem;
+      padding: 1.8rem;
       border: 1px solid var(--line);
-      border-radius: .8rem;
-      background: var(--white);
+      border-radius: .85rem;
+      background: #fff;
     }
 
     .process-card small {
       display: block;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.4rem;
       color: var(--green-dark);
+      font-size: .72rem;
       font-weight: 850;
       letter-spacing: .12em;
       text-transform: uppercase;
     }
 
     .process-card h3 {
-      margin-bottom: .6rem;
-      font-size: 1.35rem;
+      margin-bottom: .55rem;
+      font-size: 1.25rem;
     }
 
     .process-card p {
@@ -541,151 +646,232 @@
       color: var(--muted);
     }
 
-    .cta {
-      padding: 6rem 0;
-      background: var(--green-dark);
-      color: var(--white);
-      border-bottom: 0;
-    }
-
-    .cta-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
-    }
-
-    .cta h2 {
-      max-width: 720px;
-      margin: 0;
-      font-size: clamp(2.5rem, 5vw, 4.8rem);
-      letter-spacing: -.05em;
-    }
-
-    .cta .btn {
-      flex: none;
-      background: var(--white);
-      color: var(--ink);
-    }
-
     footer {
-      padding: 2.25rem 0;
-      background: #07110d;
-      color: #93a398;
+      padding: 2rem 0;
+      background: #102019;
+      color: #c1d0c6;
     }
 
     .footer-inner {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
     }
 
     .footer-inner p {
       margin: 0;
-      font-size: .85rem;
+      font-size: .84rem;
     }
 
     .footer-links {
       display: flex;
-      gap: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1.4rem;
     }
 
     .footer-links a {
+      color: #e6efe9;
+      font-size: .85rem;
       text-decoration: none;
     }
 
     .footer-links a:hover {
-      color: var(--white);
+      color: var(--green);
     }
 
     :focus-visible {
-      outline: 3px solid var(--green-bright);
+      outline: 3px solid var(--green-dark);
       outline-offset: 3px;
     }
 
     @media (max-width: 900px) {
-      .wrap { width: min(var(--display), calc(100% - 2rem)); }
-      .hero-inner { min-height: auto; grid-template-columns: 1fr; padding-block: 4.5rem; }
-      .machine-stage { height: 390px; }
-      .split { grid-template-columns: 1fr; gap: 2.5rem; }
-      .feature-grid, .process { grid-template-columns: 1fr 1fr; }
-      .feature { min-height: 220px; }
-      .cta-inner { align-items: flex-start; flex-direction: column; }
+      .wrap {
+        width: min(var(--display), calc(100% - 2rem));
+      }
+
+      .hero-inner {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding-block: 4.5rem;
+      }
+
+      .printer-visual {
+        min-height: 400px;
+      }
+
+      .technology-layout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .architecture-grid,
+      .feature-grid,
+      .process {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
-    @media (max-width: 680px) {
-      header { height: auto; }
-      .nav { min-height: 68px; }
-      .nav nav a:not(.nav-cta) { display: none; }
-      .hero-inner { padding-block: 3.5rem; }
-      .hero h1 { font-size: 3.25rem; }
-      .machine-stage { height: 330px; }
-      .spec-inner { grid-template-columns: 1fr; }
-      .spec { padding: 1.25rem 0; border-right: 0; border-bottom: 1px solid var(--line); }
-      .spec:last-child { border-bottom: 0; }
-      .feature-grid, .process { grid-template-columns: 1fr; }
-      .section-head h2, .copy h2 { font-size: 2.5rem; }
-      section { padding: 5rem 0; }
-      .visual { min-height: 320px; }
-      .footer-inner { align-items: flex-start; flex-direction: column; gap: 1rem; }
-      .footer-links { flex-wrap: wrap; }
+    @media (max-width: 640px) {
+      .site-header {
+        height: auto;
+      }
+
+      .nav {
+        min-height: 68px;
+        gap: .75rem;
+      }
+
+      .brand {
+        gap: .45rem;
+        font-size: .88rem;
+      }
+
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+      }
+
+      .main-nav {
+        gap: 0;
+      }
+
+      .main-nav a {
+        padding: .5rem .4rem;
+        font-size: .76rem;
+      }
+
+      .main-nav a:first-child {
+        display: none;
+      }
+
+      .hero-inner {
+        padding-block: 3.5rem;
+      }
+
+      h1 {
+        font-size: clamp(3rem, 13vw, 4rem);
+      }
+
+      .printer-visual {
+        min-height: 340px;
+      }
+
+      .printer-frame {
+        width: 62%;
+        height: 245px;
+      }
+
+      .spec-inner {
+        grid-template-columns: 1fr;
+        padding-block: .4rem;
+      }
+
+      .spec,
+      .spec:first-child {
+        padding: 1rem 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .spec:last-child {
+        border-bottom: 0;
+      }
+
+      section {
+        padding: 4.5rem 0;
+      }
+
+      .nozzle-visual {
+        min-height: 320px;
+      }
+
+      .architecture-grid,
+      .feature-grid,
+      .process {
+        grid-template-columns: 1fr;
+      }
+
+      .system-card {
+        min-height: auto;
+      }
+
+      .feature {
+        min-height: 205px;
+      }
+
+      .feature-number {
+        margin-bottom: 2.6rem;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .btn { transition: none; }
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header>
+  <header class="site-header">
     <div class="nav wrap">
       <a class="brand" href="#top" aria-label="Panda Labs home">
         <span class="brand-mark">PL</span>
-        <span>PANDA</span>
-        <span>LABS</span>
+        <span class="brand-name">PANDA <span>LABS</span></span>
       </a>
 
-      <nav aria-label="Main navigation">
+      <nav class="main-nav" aria-label="Main navigation">
         <a href="#technology">Technology</a>
-        <a href="#approach">Approach</a>
+        <a href="#architecture">Printer design</a>
         <a href="#roadmap">Roadmap</a>
-        <a class="nav-cta" href="#contact">Get in touch</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" id="top">
-      <div class="hero-grid"></div>
-
+      <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-inner wrap">
         <div class="hero-copy">
-          <span class="eyebrow">Multimaterial additive manufacturing</span>
-          <h1>Every material.<em>One machine.</em></h1>
-          <p>An 18-nozzle 3D printing platform designed to make multi-colour and multi-material production faster, cleaner, and more practical.</p>
-
+          <span class="eyebrow">Desktop additive manufacturing</span>
+          <h1>Build the whole picture.<em>Print beyond limits.</em></h1>
+          <p>We’re exploring the design of complete desktop 3D printers—from the frame, motion, and thermal systems to an 18-nozzle platform built for multi-material work.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="#technology">Explore the technology</a>
-            <a class="btn btn-secondary" href="#contact">Partner with us</a>
+            <a class="button" href="#architecture">Explore printer design</a>
+            <a class="button button-secondary" href="#technology">Discover the nozzle system</a>
           </div>
         </div>
 
-        <div class="machine-stage" aria-label="Conceptual 18-nozzle printer platform">
-          <div class="machine">
-            <div class="machine-core"></div>
+        <div class="printer-visual" role="img" aria-label="Concept illustration of a desktop 3D printer frame, build platform, and multi-nozzle toolhead">
+          <div class="printer-frame" aria-hidden="true">
+            <div class="frame-crossbar"></div>
+            <div class="toolhead"></div>
+            <div class="frame-bed"></div>
           </div>
-          <div class="stage-label">
-            SYSTEM CONFIGURATION
-            <b>18 × NOZZLE</b>
+          <div class="visual-caption" aria-hidden="true">
+            <span>System concept</span>
+            <strong>Printer + toolhead</strong>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="spec-bar" aria-label="Design targets">
+    <div class="spec-bar" aria-label="Current design targets">
       <div class="spec-inner wrap">
         <div class="spec">
           <strong>18</strong>
@@ -697,92 +883,133 @@
         </div>
         <div class="spec">
           <strong>1</strong>
-          <span>Unified print platform</span>
+          <span>Integrated printer platform</span>
         </div>
       </div>
     </div>
 
     <section id="technology">
-      <div class="split wrap">
-        <div class="visual" aria-label="Abstract nozzle system diagram">
-          <div class="visual-grid"></div>
-          <div class="visual-center"></div>
+      <div class="technology-layout wrap">
+        <div class="nozzle-visual" role="img" aria-label="Abstract diagram of a circular multi-nozzle arrangement">
+          <div class="nozzle-ring" aria-hidden="true"></div>
+          <span class="nozzle-label">Conceptual multi-nozzle arrangement</span>
         </div>
 
         <div class="copy">
-          <span class="kicker">The technology</span>
+          <span class="kicker">Multi-material technology</span>
           <h2>Designed around nozzle selection, not nozzle swapping.</h2>
-          <p>Traditional multi-material printing repeatedly purges and exchanges filament. Panda Labs is exploring a different architecture: dedicated nozzle positions for each material, colour, or size.</p>
-          <p>The result is a concept focused on reducing transitions, purging waste, and downtime—without compromising the flexibility of a desktop-scale production system.</p>
-          <a class="text-link" href="#approach">View our approach</a>
+          <p>Traditional multi-material printing can involve repeated filament exchanges and purging. Panda Labs is exploring dedicated nozzle positions for different materials, colours, or nozzle sizes, with a selection mechanism intended to reduce interruptions during a print.</p>
+          <p>This nozzle concept is one part of a larger printer design. It must work in concert with the toolhead, frame, motion system, build surface, thermal management, and control electronics.</p>
+          <a class="text-link" href="#architecture">See the complete printer design <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
 
-    <section class="dark" id="approach">
+    <section class="architecture" id="architecture">
       <div class="wrap">
-        <div class="section-head">
-          <span class="kicker">Our design goals</span>
-          <h2>One platform. Multiple possibilities.</h2>
-          <p>Clear engineering targets guide an iterative, test-first development process.</p>
+        <div class="section-heading">
+          <span class="kicker">The complete machine</span>
+          <h2>A printer is more than its toolhead.</h2>
+          <p>We consider the complete system: structural design, accurate motion, reliable extrusion, thermal behaviour, and the electronics that bring each subsystem together. These are engineering areas under development—not finished product specifications.</p>
+        </div>
+
+        <div class="architecture-grid">
+          <article class="system-card">
+            <span class="system-icon" aria-hidden="true">01</span>
+            <h3>Frame &amp; structure</h3>
+            <p>Explore a rigid, serviceable frame that supports alignment and stability throughout the build volume.</p>
+          </article>
+
+          <article class="system-card">
+            <span class="system-icon" aria-hidden="true">02</span>
+            <h3>Motion system</h3>
+            <p>Develop motion architecture around smooth travel, repeatable positioning, and manageable calibration.</p>
+          </article>
+
+          <article class="system-card">
+            <span class="system-icon" aria-hidden="true">03</span>
+            <h3>Build platform</h3>
+            <p>Consider build-surface attachment, leveling, and thermal consistency as part of the full printer design.</p>
+          </article>
+
+          <article class="system-card">
+            <span class="system-icon" aria-hidden="true">04</span>
+            <h3>Extrusion &amp; toolhead</h3>
+            <p>Integrate nozzle selection, material routing, heating, and access for maintenance into a practical toolhead.</p>
+          </article>
+
+          <article class="system-card">
+            <span class="system-icon" aria-hidden="true">05</span>
+            <h3>Thermal management</h3>
+            <p>Evaluate heat delivery, cooling, and temperature stability across the build area and print components.</p>
+          </article>
+
+          <article class="system-card">
+            <span class="system-icon" aria-hidden="true">06</span>
+            <h3>Electronics &amp; control</h3>
+            <p>Plan the control, sensing, wiring, and safety interfaces needed to coordinate a multi-system machine.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="approach" id="approach">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="kicker">Engineering priorities</span>
+          <h2>Designed as one coherent platform.</h2>
+          <p>Our development goals balance the printer’s mechanical foundation with the flexibility of a multi-material toolhead.</p>
         </div>
 
         <div class="feature-grid">
           <article class="feature">
-            <span class="feature-number">01 / SPEED</span>
-            <h3>Fast selection</h3>
-            <p>A mechanism targeting sub-second nozzle changes to keep complex jobs moving.</p>
+            <span class="feature-number">01 / INTEGRATION</span>
+            <h3>System-level design</h3>
+            <p>Connect frame, movement, extrusion, thermal design, and controls rather than treating components in isolation.</p>
           </article>
 
           <article class="feature">
             <span class="feature-number">02 / FLEXIBILITY</span>
             <h3>Material diversity</h3>
-            <p>Room for different colours, polymers, and nozzle diameters in a single build.</p>
+            <p>Make room for different colours, polymers, and nozzle diameters within a single printer concept.</p>
           </article>
 
           <article class="feature">
-            <span class="feature-number">03 / EFFICIENCY</span>
-            <h3>Less purging</h3>
-            <p>Dedicated paths aim to reduce purge material and the waste associated with tool changes.</p>
+            <span class="feature-number">03 / VALIDATION</span>
+            <h3>Measured iteration</h3>
+            <p>Use prototype testing to guide improvements to alignment, thermal behaviour, speed, and repeatability.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="roadmap">
+    <section class="roadmap" id="roadmap">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-heading">
           <span class="kicker">Development roadmap</span>
-          <h2>From CAD concept to tested machine.</h2>
-          <p>We’re validating the architecture in stages, with engineering evidence before production claims.</p>
+          <h2>From architecture to a validated machine.</h2>
+          <p>We’re approaching printer development in stages, building engineering evidence before making performance claims.</p>
         </div>
 
         <div class="process">
           <article class="process-card">
             <small>Phase 01 · Now</small>
-            <h3>Mechanism design</h3>
-            <p>Refining the 18-nozzle switching concept and core mechanical constraints in CAD.</p>
+            <h3>Architecture &amp; mechanism</h3>
+            <p>Refine the printer layout, 18-nozzle selection concept, and core mechanical constraints in CAD.</p>
           </article>
 
           <article class="process-card">
             <small>Phase 02 · Next</small>
-            <h3>Prototype build</h3>
-            <p>Fabricate and assemble an instrumented platform for speed, accuracy, and reliability testing.</p>
+            <h3>Integrated prototype</h3>
+            <p>Fabricate and assemble a test platform for the frame, motion, toolhead, and supporting systems.</p>
           </article>
 
           <article class="process-card">
             <small>Phase 03 · Then</small>
-            <h3>Iterate &amp; validate</h3>
-            <p>Use measured results to improve alignment, thermal behaviour, and repeatability.</p>
+            <h3>Test &amp; refine</h3>
+            <p>Measure accuracy, thermal behaviour, reliability, and print performance to inform the next iteration.</p>
           </article>
         </div>
-      </div>
-    </section>
-
-    <section class="cta" id="contact">
-      <div class="cta-inner wrap">
-        <h2>Help shape the next generation of desktop manufacturing.</h2>
-        <a class="btn" href="https://github.com/287949/PandaLabs.github.io/issues/new">Start a conversation →</a>
       </div>
     </section>
   </main>
@@ -792,6 +1019,7 @@
       <p>© 2026 Panda Labs. Concept development stage.</p>
       <div class="footer-links">
         <a href="#technology">Technology</a>
+        <a href="#architecture">Printer design</a>
         <a href="https://github.com/287949/PandaLabs.github.io">GitHub</a>
       </div>
     </div>
