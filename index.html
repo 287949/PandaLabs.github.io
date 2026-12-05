@@ -1,148 +1,236 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Panda Labs - 18-Nozzle Instant-Swap 3D Printer</title>
-<meta name="description" content="Panda Labs is building a 3D printer with 18 nozzles that swap in 0.5 seconds, for fast multi-material and multi-colour printing.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sansation:wght@400;700&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Sansation','Segoe UI',Arial,sans-serif;background:#ffffff;color:#14202b;line-height:1.65}
-header{position:sticky;top:0;background:rgba(255,255,255,.95);border-bottom:1px solid #e6ebf0;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;z-index:10}
-.logo{font-weight:800;font-size:1.4rem;letter-spacing:1px;color:#14202b}
-.logo span{color:#0a8fd6}
-nav a{color:#4a5b6a;text-decoration:none;margin-left:26px;font-weight:500}
-nav a:hover{color:#0a8fd6}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;padding:90px 8%;background:linear-gradient(180deg,#f4f9fd,#ffffff)}
-.hero h1{font-size:3.1rem;line-height:1.12;margin-bottom:20px}
-.hero h1 span{color:#0a8fd6}
-.hero p{font-size:1.2rem;color:#4a5b6a;margin-bottom:30px}
-.btn{display:inline-block;background:#0a8fd6;color:#ffffff;padding:14px 32px;border-radius:8px;font-weight:600;text-decoration:none}
-.btn:hover{background:#0877b5}
-.btn.ghost{background:transparent;color:#0a8fd6;border:2px solid #0a8fd6;margin-left:12px}
-.photo{width:100%;border-radius:16px;background:#e9f1f7;border:2px dashed #b9cddd;display:flex;align-items:center;justify-content:center;color:#6c8296;text-align:center;padding:20px}
-.photo img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block}
-.hero .photo{min-height:340px}
-section{padding:80px 8%}
-h2{font-size:2.1rem;margin-bottom:14px}
-.sub{color:#4a5b6a;max-width:680px;margin-bottom:40px;font-size:1.08rem}
-.alt{background:#f6f9fc}
-.stats{display:flex;flex-wrap:wrap;gap:50px;justify-content:center;text-align:center;padding:50px 8%;border-bottom:1px solid #e6ebf0}
-.stat b{display:block;font-size:3rem;color:#0a8fd6}
-.stat span{color:#4a5b6a}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
-.card{background:#ffffff;border:1px solid #e6ebf0;border-radius:14px;padding:28px;box-shadow:0 2px 10px rgba(20,32,43,.04)}
-.card h3{margin-bottom:8px}
-.card p{color:#4a5b6a}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
-.two .photo{min-height:300px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
-.step{border-left:4px solid #0a8fd6;padding:6px 0 6px 18px}
-.step small{color:#0a8fd6;font-weight:700;text-transform:uppercase;letter-spacing:1px}
-.step h3{margin:4px 0}
-.step p{color:#4a5b6a}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.gallery .photo{min-height:220px}
-.cta{text-align:center;background:#0a8fd6;color:#ffffff}
-.cta .sub{color:#e3f3fc;margin:0 auto 28px}
-.cta .btn{background:#ffffff;color:#0a8fd6}
-footer{padding:36px 8%;text-align:center;color:#6c8296;border-top:1px solid #e6ebf0}
-@media(max-width:800px){.hero,.two{grid-template-columns:1fr}.hero h1{font-size:2.2rem}nav{display:none}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b45">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <title>Panda Labs | 18-Nozzle 3D Printer Concept</title>
+  <meta name="description" content="Panda Labs is designing an 18-nozzle 3D printer concept for faster multi-material and multi-colour printing.">
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #176b45;
+      --green-dark: #105437;
+      --green-light: #eaf5ee;
+      --ink: #17251d;
+      --muted: #506258;
+      --line: #dce8df;
+      --surface: #f5f9f6;
+      --white: #fff;
+      --content: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    a { color: var(--green-dark); }
+    a:focus-visible { outline: 3px solid #b1e2c2; outline-offset: 4px; }
+    .skip-link {
+      position: absolute; left: 1rem; top: -5rem; z-index: 20;
+      padding: .7rem 1rem; background: var(--white); border-radius: .5rem;
+    }
+    .skip-link:focus { top: 1rem; }
+    .wrap { width: min(var(--content), 84%); margin-inline: auto; }
+
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgb(255 255 255 / 96%);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+    .header-inner {
+      width: min(var(--content), 84%); min-height: 76px; margin-inline: auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
+    }
+    .logo { color: var(--ink); font-size: 1.35rem; font-weight: 800; letter-spacing: .06em; text-decoration: none; white-space: nowrap; }
+    .logo span { color: var(--green); }
+    nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .35rem 1.25rem; }
+    nav a { color: var(--muted); font-weight: 600; text-decoration: none; }
+    nav a:hover { color: var(--green); }
+
+    .hero {
+      padding: clamp(4rem, 8vw, 7rem) 0;
+      background: linear-gradient(145deg, #f0f8f2, #fff 72%);
+    }
+    .hero-inner, .two {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center; gap: clamp(2rem, 5vw, 4rem);
+    }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { max-width: 700px; margin: 0 0 1.25rem; font-size: clamp(2.4rem, 5vw, 4rem); letter-spacing: -.04em; }
+    h1 span { color: var(--green); }
+    h2 { margin: 0 0 .9rem; font-size: clamp(1.8rem, 3vw, 2.4rem); letter-spacing: -.025em; }
+    h3 { margin: 0 0 .55rem; }
+    .hero p { max-width: 620px; margin: 0 0 1.8rem; color: var(--muted); font-size: 1.15rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .btn {
+      display: inline-flex; min-height: 48px; align-items: center; justify-content: center;
+      padding: .7rem 1.25rem; border: 2px solid var(--green); border-radius: .65rem;
+      background: var(--green); color: var(--white); font-weight: 700; text-decoration: none;
+    }
+    .btn:hover { border-color: var(--green-dark); background: var(--green-dark); }
+    .btn.ghost { background: transparent; color: var(--green-dark); }
+    .btn.ghost:hover { background: var(--green-light); }
+
+    .photo {
+      min-height: 260px; margin: 0; padding: 1.5rem;
+      display: grid; place-items: center; text-align: center;
+      border: 1px dashed #9bbda5; border-radius: 1rem;
+      background: var(--green-light); color: var(--muted);
+    }
+    .photo img { display: block; width: 100%; height: 100%; min-height: inherit; object-fit: cover; border-radius: .7rem; }
+    .hero .photo { min-height: 360px; }
+    .photo strong { display: block; color: var(--green-dark); }
+    section { padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
+    .alt { background: var(--surface); }
+    .sub { max-width: 700px; margin: 0 0 2.25rem; color: var(--muted); font-size: 1.05rem; }
+    .stats { padding: 2.5rem 0; border-bottom: 1px solid var(--line); }
+    .stats-inner { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem clamp(2rem, 7vw, 6rem); text-align: center; }
+    .stat b { display: block; color: var(--green); font-size: 2.7rem; line-height: 1.2; }
+    .stat span { color: var(--muted); }
+    .grid, .steps, .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 1.25rem; }
+    .card { padding: 1.6rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--white); box-shadow: 0 3px 14px rgb(23 37 29 / 4%); }
+    .card p, .step p { margin: 0; color: var(--muted); }
+    .two .photo { min-height: 300px; }
+    .step { padding: .4rem 0 .4rem 1.1rem; border-left: 4px solid var(--green); }
+    .step small { color: var(--green-dark); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .step h3 { margin: .25rem 0; }
+    .gallery .photo { min-height: 220px; }
+    .cta { background: var(--green-dark); color: var(--white); text-align: center; }
+    .cta .sub { margin: 0 auto 1.5rem; color: #e2f1e7; }
+    .cta .btn { border-color: var(--white); background: var(--white); color: var(--green-dark); }
+    .cta .btn:hover { background: var(--green-light); }
+    footer { padding: 2rem 0; border-top: 1px solid var(--line); color: var(--muted); text-align: center; }
+    footer p { margin: 0; }
+
+    @media (max-width: 760px) {
+      .wrap, .header-inner { width: min(100% - 2rem, var(--content)); }
+      .header-inner { padding: .8rem 0; align-items: flex-start; flex-direction: column; gap: .4rem; }
+      nav { justify-content: flex-start; gap: .25rem 1rem; }
+      .hero-inner, .two { grid-template-columns: 1fr; }
+      .hero .photo { min-height: 260px; }
+      .two .photo { min-height: 220px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <div class="header-inner">
+      <a class="logo" href="#top" aria-label="Panda Labs home">PANDA<span>LABS</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#problem">Problem</a><a href="#product">Product</a><a href="#gallery">Design</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-<header>
-<div class="logo">PANDA<span>LABS</span></div>
-<nav><a href="#problem">Problem</a><a href="#product">Product</a><a href="#gallery">Design</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-</header>
+  <main id="main">
+    <div class="hero" id="top">
+      <div class="hero-inner wrap">
+        <div>
+          <h1>A new approach to multi-material printing: <span>18 nozzles, one machine</span></h1>
+          <p>We’re designing a 3D printer concept intended to switch nozzles in about half a second—bringing multiple materials, colours, and nozzle sizes into one print workflow.</p>
+          <div class="actions">
+            <a class="btn" href="#contact">Get in touch</a>
+            <a class="btn ghost" href="#product">Explore the concept</a>
+          </div>
+        </div>
+        <figure class="photo" aria-label="Main printer render placeholder">
+          <div><strong>Printer render</strong>Add an image named <code>printer-hero.jpg</code> to the repository root.</div>
+        </figure>
+      </div>
+    </div>
 
-<div class="hero">
-<div>
-<h1>The 3D printer that swaps nozzles in <span>half a second</span></h1>
-<p>Eighteen nozzles on one machine. Multi-material and multi-colour printing without the long waits and without the wasted filament.</p>
-<a class="btn" href="#contact">Get in touch</a><a class="btn ghost" href="#product">See the product</a>
-</div>
-<div class="photo">
-<!-- PHOTO 1: replace this whole line with: <img src="printer-hero.jpg" alt="Panda Labs 18-nozzle 3D printer"> -->
-Add your main printer render here (printer-hero.jpg)
-</div>
-</div>
+    <div class="stats" aria-label="Design targets">
+      <div class="stats-inner wrap">
+        <div class="stat"><b>18</b><span>nozzles in the concept</span></div>
+        <div class="stat"><b>~0.5 s</b><span>target nozzle-change time</span></div>
+        <div class="stat"><b>1</b><span>machine, multiple materials</span></div>
+      </div>
+    </div>
 
-<div class="stats">
-<div class="stat"><b>18</b><span>nozzles on one machine</span></div>
-<div class="stat"><b>0.5 s</b><span>nozzle change time</span></div>
-<div class="stat"><b>1</b><span>printer, many materials</span></div>
-</div>
+    <section id="problem">
+      <div class="two wrap">
+        <div>
+          <h2>Multi-material printing can be slow and wasteful</h2>
+          <p class="sub">Changing materials can add time and create purge waste. We’re exploring a different approach: selecting a dedicated nozzle for each material or colour.</p>
+        </div>
+        <figure class="photo" aria-label="Purge waste photo placeholder">
+          <div><strong>Show the problem</strong>Add <code>problem.jpg</code> to the repository root.</div>
+        </figure>
+      </div>
+    </section>
 
-<section id="problem">
-<div class="two">
-<div>
-<h2>Multi-material printing is too slow</h2>
-<p class="sub">Today, changing a nozzle or a filament takes time and creates purge waste. A complex print can cost hours and a lot of material before the real part even starts.</p>
-</div>
-<div class="photo">
-<!-- PHOTO 2: <img src="problem.jpg" alt="Waste from multi-material printing"> -->
-Add a photo of purge waste or a slow multi-colour print (problem.jpg)
-</div>
-</div>
-</section>
+    <section id="product" class="alt">
+      <div class="wrap">
+        <h2>Our design goals</h2>
+        <p class="sub">The project is at the design stage. These are goals for the concept, not independently verified production specifications.</p>
+        <div class="grid">
+          <article class="card"><h3>Fast nozzle selection</h3><p>Develop a mechanism targeting nozzle changes in about 0.5 seconds.</p></article>
+          <article class="card"><h3>18 nozzle options</h3><p>Explore combining colours, materials, and nozzle sizes in a single print job.</p></article>
+          <article class="card"><h3>Less purge waste</h3><p>Dedicated nozzles aim to reduce the purge material associated with material changes.</p></article>
+          <article class="card"><h3>Iterative CAD design</h3><p>The machine is being designed in Onshape as we work toward a testable prototype.</p></article>
+        </div>
+      </div>
+    </section>
 
-<section id="product" class="alt">
-<h2>Our solution</h2>
-<p class="sub">A printer built around one idea: a very fast nozzle-switching system, so every part of a print uses exactly the right nozzle at almost no time cost.</p>
-<div class="grid">
-<div class="card"><h3>Instant swaps</h3><p>Nozzle changes in about 0.5 seconds, designed to keep print time close to single-material speed.</p></div>
-<div class="card"><h3>18 nozzles</h3><p>Mix colours, materials, and nozzle sizes inside one print job.</p></div>
-<div class="card"><h3>Less waste</h3><p>Fast switching aims to cut the purge and tower waste common in multi-material prints.</p></div>
-<div class="card"><h3>Cloud-designed</h3><p>Modelled in Onshape, so every revision is saved, shareable, and ready for the next prototype.</p></div>
-</div>
-</section>
+    <section id="gallery">
+      <div class="wrap">
+        <h2>Inside the design</h2>
+        <p class="sub">Add renders and screenshots of the CAD model. Image files should be committed to the repository alongside this page.</p>
+        <div class="gallery">
+          <figure class="photo"><div><strong>CAD model</strong>Add <code>cad-1.jpg</code> to the repository root.</div></figure>
+          <figure class="photo"><div><strong>Nozzle mechanism</strong>Add <code>cad-2.jpg</code> to the repository root.</div></figure>
+          <figure class="photo"><div><strong>Exploded view</strong>Add <code>cad-3.jpg</code> to the repository root.</div></figure>
+        </div>
+      </div>
+    </section>
 
-<section id="gallery">
-<h2>Inside the design</h2>
-<p class="sub">Renders and screenshots from our Onshape CAD model.</p>
-<div class="gallery">
-<div class="photo"><!-- <img src="cad-1.jpg" alt="CAD model of the printer"> -->Add CAD screenshot (cad-1.jpg)</div>
-<div class="photo"><!-- <img src="cad-2.jpg" alt="Nozzle mechanism close-up"> -->Add nozzle close-up (cad-2.jpg)</div>
-<div class="photo"><!-- <img src="cad-3.jpg" alt="Exploded view of the mechanism"> -->Add exploded view (cad-3.jpg)</div>
-</div>
-</section>
+    <section id="roadmap" class="alt">
+      <div class="wrap">
+        <h2>Where we are</h2>
+        <p class="sub">We’re developing the design and working toward a functional prototype.</p>
+        <div class="steps">
+          <div class="step"><small>Now</small><h3>CAD design</h3><p>Designing the 18-nozzle switching mechanism.</p></div>
+          <div class="step"><small>Next</small><h3>Prototype</h3><p>Build and test the first working machine.</p></div>
+          <div class="step"><small>Then</small><h3>Refine</h3><p>Use test results to improve the design.</p></div>
+        </div>
+      </div>
+    </section>
 
-<section id="roadmap" class="alt">
-<h2>Where we are</h2>
-<p class="sub">We are at the design stage, and the next step is building a working prototype.</p>
-<div class="steps">
-<div class="step"><small>Now</small><h3>CAD design</h3><p>Designing the 18-nozzle swap mechanism in Onshape.</p></div>
-<div class="step"><small>Next</small><h3>Working prototype</h3><p>Building and testing the first machine.</p></div>
-<div class="step"><small>Then</small><h3>Refine</h3><p>Improving the design and preparing for early users.</p></div>
-</div>
-</section>
+    <section id="about">
+      <div class="two wrap">
+        <figure class="photo" aria-label="Founder or workspace photo placeholder">
+          <div><strong>Founder or workspace</strong>Add <code>founder.jpg</code> to the repository root.</div>
+        </figure>
+        <div>
+          <h2>About Panda Labs</h2>
+          <p class="sub">Panda Labs is developing a 3D printer concept focused on making multi-material printing faster and more practical. We’re currently at the design stage and plan to validate the idea through prototyping and testing.</p>
+        </div>
+      </div>
+    </section>
 
-<section id="about">
-<div class="two">
-<div class="photo">
-<!-- PHOTO: <img src="founder.jpg" alt="Founder of Panda Labs"> -->
-Add a photo of you or your workspace (founder.jpg)
-</div>
-<div>
-<h2>About Panda Labs</h2>
-<p class="sub">Panda Labs is a startup building its own line of 3D printers. We believe multi-material printing should be fast, clean, and affordable, and we are designing the machine to prove it. We are a product company, not a service or consulting business.</p>
-</div>
-</div>
-</section>
+    <section id="contact" class="cta">
+      <div class="wrap">
+        <h2>Work with us</h2>
+        <p class="sub">Interested in testing, partnering, or following our progress? Contact us through the project repository. Please don’t post private or sensitive information in a public issue.</p>
+        <a class="btn" href="https://github.com/287949/PandaLabs.github.io/issues/new">Contact us on GitHub</a>
+      </div>
+    </section>
+  </main>
 
-<section id="contact" class="cta">
-<h2>Work with us</h2>
-<p class="sub">Interested in testing, partnering, or following our progress? Send us a message.</p>
-<a class="btn" href="mailto:your@email.com">your@email.com</a>
-</section>
-
-<footer>&copy; 2026 Panda Labs. All rights reserved.</footer>
-
+  <footer><div class="wrap"><p>&copy; 2026 Panda Labs. All rights reserved.</p></div></footer>
 </body>
 </html>
