@@ -1,317 +1,63 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Panda Labs — practical 3D printing solutions." />
-    <title>Panda Labs</title>
-    <style>
-      :root {
-        color-scheme: light;
-        --ink: #101828;
-        --muted: #667085;
-        --paper: #ffffff;
-        --soft: #f4f7fa;
-        --accent: #d9ff43;
-        --accent-dark: #b8d934;
-      }
-
-      * { box-sizing: border-box; }
-
-      body {
-        margin: 0;
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        color: var(--ink);
-        background: var(--paper);
-      }
-
-      a { color: inherit; }
-
-      .container {
-        width: min(1120px, calc(100% - 40px));
-        margin-inline: auto;
-      }
-
-      header {
-        height: 78px;
-        display: flex;
-        align-items: center;
-        border-bottom: 1px solid #eaecf0;
-      }
-
-      nav {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        width: 100%;
-      }
-
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-size: 1.25rem;
-        font-weight: 800;
-        letter-spacing: -0.04em;
-        text-decoration: none;
-      }
-
-      .brand-mark {
-        display: grid;
-        place-items: center;
-        width: 38px;
-        height: 38px;
-        border-radius: 50%;
-        background: var(--ink);
-        color: var(--accent);
-      }
-
-      .nav-links {
-        display: flex;
-        gap: 28px;
-        align-items: center;
-      }
-
-      .nav-links a {
-        text-decoration: none;
-        font-weight: 650;
-        color: var(--muted);
-      }
-
-      .button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 46px;
-        padding: 0 20px;
-        border-radius: 999px;
-        border: 0;
-        background: var(--accent);
-        color: var(--ink);
-        font-weight: 800;
-        text-decoration: none;
-        transition: transform 160ms ease, background 160ms ease;
-      }
-
-      .button:hover { background: var(--accent-dark); transform: translateY(-2px); }
-
-      .hero {
-        display: grid;
-        grid-template-columns: 1.05fr 0.95fr;
-        align-items: center;
-        min-height: 610px;
-        gap: 54px;
-        padding-block: 70px;
-      }
-
-      .eyebrow {
-        display: inline-block;
-        margin-bottom: 18px;
-        padding: 8px 12px;
-        border-radius: 999px;
-        background: var(--soft);
-        color: var(--muted);
-        font-size: 0.82rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-      }
-
-      h1 {
-        max-width: 680px;
-        margin: 0;
-        font-size: clamp(3.2rem, 7vw, 6.3rem);
-        line-height: 0.92;
-        letter-spacing: -0.075em;
-      }
-
-      .hero p {
-        max-width: 540px;
-        margin: 28px 0 32px;
-        color: var(--muted);
-        font-size: clamp(1.05rem, 2vw, 1.25rem);
-        line-height: 1.7;
-      }
-
-      .hero-art {
-        position: relative;
-        min-height: 460px;
-        display: grid;
-        place-items: center;
-        overflow: hidden;
-        border-radius: 32px;
-        background:
-          radial-gradient(circle at 70% 20%, rgba(217,255,67,.85), transparent 15%),
-          linear-gradient(145deg, #1d2939, #101828);
-      }
-
-      .printer {
-        position: relative;
-        width: 58%;
-        height: 72%;
-        border: 16px solid #f2f4f7;
-        border-bottom-width: 24px;
-        border-radius: 18px 18px 8px 8px;
-        background: linear-gradient(90deg, #d0d5dd 0 8%, transparent 8% 92%, #d0d5dd 92%);
-        box-shadow: 0 28px 60px rgba(0, 0, 0, 0.28);
-      }
-
-      .printer::before {
-        content: "";
-        position: absolute;
-        left: 18%;
-        right: 18%;
-        top: 12%;
-        height: 12px;
-        border-radius: 999px;
-        background: #344054;
-      }
-
-      .printer::after {
-        content: "";
-        position: absolute;
-        width: 36%;
-        height: 18%;
-        left: 32%;
-        bottom: 18%;
-        border-radius: 8px 8px 20px 20px;
-        background: linear-gradient(135deg, var(--accent), #f1ffd1);
-        transform: perspective(90px) rotateX(18deg);
-        box-shadow: 0 12px 24px rgba(217,255,67,.24);
-      }
-
-      .services {
-        padding: 86px 0;
-        background: var(--soft);
-      }
-
-      .section-heading {
-        display: flex;
-        align-items: end;
-        justify-content: space-between;
-        gap: 20px;
-        margin-bottom: 38px;
-      }
-
-      h2 {
-        margin: 0;
-        font-size: clamp(2.2rem, 5vw, 4.2rem);
-        line-height: 1;
-        letter-spacing: -0.055em;
-      }
-
-      .cards {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 18px;
-      }
-
-      .card {
-        min-height: 250px;
-        padding: 28px;
-        border: 1px solid #e4e7ec;
-        border-radius: 20px;
-        background: var(--paper);
-      }
-
-      .card-number {
-        display: grid;
-        place-items: center;
-        width: 44px;
-        height: 44px;
-        margin-bottom: 58px;
-        border-radius: 50%;
-        background: var(--ink);
-        color: var(--accent);
-        font-weight: 900;
-      }
-
-      .card h3 {
-        margin: 0 0 10px;
-        font-size: 1.35rem;
-      }
-
-      .card p {
-        margin: 0;
-        color: var(--muted);
-        line-height: 1.65;
-      }
-
-      footer {
-        display: flex;
-        justify-content: space-between;
-        gap: 20px;
-        padding-block: 32px;
-        color: var(--muted);
-      }
-
-      @media (max-width: 780px) {
-        .nav-links a:not(.button) { display: none; }
-        .hero { grid-template-columns: 1fr; padding-block: 48px; }
-        .hero-art { min-height: 360px; }
-        .cards { grid-template-columns: 1fr; }
-        .section-heading, footer { align-items: start; flex-direction: column; }
-      }
-    </style>
-  </head>
-  <body>
-    <header>
-      <nav class="container" aria-label="Main navigation">
-        <a class="brand" href="#top" aria-label="Panda Labs home">
-          <span class="brand-mark" aria-hidden="true">P</span>
-          <span>Panda Labs</span>
-        </a>
-        <div class="nav-links">
-          <a href="#services">Services</a>
-          <a href="mailto:hello@pandalabs.example">Contact</a>
-          <a class="button" href="mailto:hello@pandalabs.example">Start a project</a>
-        </div>
-      </nav>
-    </header>
-
-    <main id="top">
-      <section class="container hero">
-        <div>
-          <span class="eyebrow">3D printing studio</span>
-          <h1>Ideas made tangible.</h1>
-          <p>Fast, precise 3D printing for prototypes, parts, and custom builds. We help turn your next concept into something you can hold.</p>
-          <a class="button" href="mailto:hello@pandalabs.example">Get a quote</a>
-        </div>
-        <div class="hero-art" role="img" aria-label="Stylized 3D printer">
-          <div class="printer" aria-hidden="true"></div>
-        </div>
-      </section>
-
-      <section class="services" id="services">
-        <div class="container">
-          <div class="section-heading">
-            <h2>From file to finished.</h2>
-            <span class="eyebrow">What we do</span>
-          </div>
-          <div class="cards">
-            <article class="card">
-              <span class="card-number">01</span>
-              <h3>Rapid prototyping</h3>
-              <p>Test form, fit, and function quickly with durable, high-detail prints.</p>
-            </article>
-            <article class="card">
-              <span class="card-number">02</span>
-              <h3>Custom parts</h3>
-              <p>Useful replacements and purpose-built components tailored to your project.</p>
-            </article>
-            <article class="card">
-              <span class="card-number">03</span>
-              <h3>Small-batch production</h3>
-              <p>Reliable small runs for launches, events, products, and engineering work.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="container">
-      <strong>Panda Labs</strong>
-      <span>© 2026 Panda Labs. Built for makers.</span>
-    </footer>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Panda Labs is exploring complete desktop 3D printer design, from frame and motion systems to an 18-nozzle multi-material platform.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <title>Panda Labs | Desktop 3D Printer Engineering</title>
+  <style>
+    :root{color-scheme:light;--ink:#17252b;--paper:#fff;--surface:#f3fafc;--blue:#08acd2;--blue-dark:#0785a7;--blue-deep:#08647d;--line:#d7e9ee;--muted:#5d6c72;--display:1160px;--radius:1.1rem;--shadow:0 22px 60px rgba(8,100,125,.09)}
+    *,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:6rem}body{margin:0;color:var(--ink);background:var(--paper);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}img,svg{display:block;max-width:100%}a{color:inherit}.wrap{width:min(var(--display),calc(100% - 3rem));margin-inline:auto}.skip-link{position:absolute;top:-4rem;left:1rem;z-index:100;padding:.7rem 1rem;border:1px solid var(--line);border-radius:.5rem;background:var(--paper)}.skip-link:focus{top:1rem}
+    .site-header{position:sticky;top:0;z-index:50;height:74px;border-bottom:1px solid rgba(215,233,238,.9);background:rgba(255,255,255,.94);backdrop-filter:blur(14px)}.nav{display:flex;height:100%;align-items:center;justify-content:space-between}.brand{display:inline-flex;align-items:center;gap:.65rem;color:var(--ink);font-size:1rem;font-weight:850;letter-spacing:.14em;text-decoration:none}.brand-mark{width:42px;height:42px;flex:0 0 auto}.brand-name span:last-child{color:var(--blue-dark)}.main-nav{display:flex;align-items:center;gap:.35rem}.main-nav a{padding:.55rem .75rem;border-radius:.5rem;color:var(--muted);font-size:.9rem;font-weight:650;text-decoration:none;transition:color .2s,background .2s}.main-nav a:hover,.main-nav a:focus-visible{color:var(--blue-dark);background:#edf8fb}
+    .hero{position:relative;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--line);background:#fbfeff}.hero::before{position:absolute;z-index:-2;inset:0;background:radial-gradient(ellipse at 82% 45%,rgba(8,172,210,.15),transparent 34%),linear-gradient(120deg,#fff 20%,#f4fbfd 100%);content:""}.hero-grid{position:absolute;z-index:-1;inset:0 0 0 38%;opacity:.35;background-image:linear-gradient(rgba(7,133,167,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(7,133,167,.08) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(90deg,transparent,#000 45%,#000)}.hero-inner{display:grid;min-height:650px;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);align-items:center;gap:4rem;padding-block:5.5rem}.eyebrow,.kicker{display:inline-flex;align-items:center;gap:.65rem;color:var(--blue-dark);font-size:.74rem;font-weight:850;letter-spacing:.16em;text-transform:uppercase}.eyebrow{margin-bottom:1.3rem}.eyebrow::before{width:28px;height:2px;background:var(--blue);content:""}h1,h2,h3,p{margin-top:0}h1,h2,h3{line-height:1.08}h1{max-width:740px;margin-bottom:1.4rem;font-size:clamp(3.2rem,6.5vw,6rem);font-weight:830;letter-spacing:-.067em}h1 em{display:block;color:var(--blue-dark);font-style:normal}.hero-copy>p{max-width:610px;margin-bottom:2rem;color:#526168;font-size:clamp(1.05rem,1.55vw,1.22rem)}.actions{display:flex;flex-wrap:wrap;gap:.75rem}.button{display:inline-flex;min-height:50px;align-items:center;justify-content:center;padding:.75rem 1.2rem;border:1px solid var(--blue-dark);border-radius:.6rem;background:var(--blue-dark);color:#fff;font-size:.92rem;font-weight:800;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}.button:hover{transform:translateY(-2px);background:var(--blue-deep);box-shadow:0 10px 24px rgba(7,133,167,.18)}.button-secondary{border-color:var(--line);background:#fff;color:var(--ink)}.button-secondary:hover{border-color:rgba(7,133,167,.35);background:#f1fafc;color:var(--blue-dark)}
+    .printer-visual{position:relative;display:grid;min-height:450px;place-items:center;overflow:hidden;border:1px solid rgba(7,133,167,.16);border-radius:1.25rem;background:linear-gradient(145deg,#fff,#edf8fb);box-shadow:var(--shadow);isolation:isolate}.printer-visual::before{position:absolute;z-index:-1;width:320px;height:320px;border:1px solid rgba(7,133,167,.12);border-radius:50%;box-shadow:0 0 0 35px rgba(7,133,167,.035),0 0 0 70px rgba(7,133,167,.025);content:""}.printer-frame{position:relative;width:61%;height:310px;border:7px solid #426b78;border-bottom-width:9px;border-radius:12px 12px 5px 5px;background:linear-gradient(90deg,transparent 48%,rgba(8,172,210,.12) 49% 51%,transparent 52%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 18px 35px rgba(8,100,125,.09)}.frame-crossbar{position:absolute;top:22%;right:-7px;left:-7px;height:8px;border-radius:5px;background:#527a87}.frame-bed{position:absolute;right:12%;bottom:23%;left:12%;height:10px;border-radius:5px;background:#75949d;box-shadow:0 12px 0 -3px rgba(7,133,167,.15)}.toolhead{position:absolute;top:calc(22% - 16px);left:40%;width:68px;height:42px;border:1px solid #78a1ab;border-radius:8px 8px 5px 5px;background:#fff;box-shadow:0 5px 14px rgba(8,100,125,.13)}.toolhead::before{position:absolute;right:14px;bottom:-19px;left:14px;height:19px;background:linear-gradient(135deg,transparent 48%,var(--blue-dark) 49% 56%,transparent 57%);content:""}.toolhead::after{position:absolute;top:8px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:-14px 0 #9ccbd7,-28px 0 #c4e0e7;content:""}.visual-caption{position:absolute;right:1.2rem;bottom:1rem;left:1.2rem;display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}.visual-caption strong{color:var(--blue-dark);font-size:.84rem}
+    .spec-bar{border-bottom:1px solid var(--line);background:var(--surface)}.spec-inner{display:grid;min-height:118px;grid-template-columns:repeat(3,1fr);align-items:center}.spec{padding:0 2rem;border-right:1px solid var(--line)}.spec:first-child{padding-left:0}.spec:last-child{border-right:0}.spec strong{display:block;color:var(--blue-dark);font-size:2rem;line-height:1}.spec span{display:block;margin-top:.5rem;color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}section{padding:6.5rem 0;background:var(--paper)}.section-heading{max-width:760px;margin-bottom:2.8rem}.section-heading .kicker{margin-bottom:.85rem}.section-heading h2,.copy h2{margin-bottom:1rem;font-size:clamp(2.25rem,4vw,3.7rem);letter-spacing:-.05em}.section-heading p,.copy p{color:var(--muted);font-size:1.04rem}.technology-layout{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:5rem}.nozzle-visual{position:relative;display:grid;min-height:400px;place-items:center;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background-color:#f3fafc;background-image:linear-gradient(rgba(7,133,167,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(7,133,167,.075) 1px,transparent 1px);background-size:30px 30px}.nozzle-ring{position:relative;width:min(72%,280px);aspect-ratio:1;border:2px solid rgba(7,133,167,.55);border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(7,133,167,.65) 0deg 2deg,transparent 2deg 20deg);box-shadow:0 0 0 20px rgba(8,172,210,.08),0 0 0 48px rgba(7,133,167,.035)}.nozzle-ring::before{position:absolute;inset:37%;border:7px solid var(--blue-dark);border-radius:50%;background:#fff;content:""}.nozzle-label{position:absolute;right:1rem;bottom:1rem;left:1rem;color:var(--muted);font-size:.75rem;text-align:center}.text-link{display:inline-flex;margin-top:.4rem;padding-bottom:.2rem;border-bottom:1px solid var(--blue-dark);color:var(--blue-dark);font-weight:800;text-decoration:none}.architecture{border-block:1px solid var(--line);background:var(--surface)}.architecture-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.system-card{min-height:235px;padding:1.7rem;border:1px solid var(--line);border-radius:.85rem;background:#fff;box-shadow:0 8px 28px rgba(8,100,125,.035);transition:transform .2s,box-shadow .2s,border-color .2s}.system-card:hover{transform:translateY(-4px);border-color:rgba(7,133,167,.28);box-shadow:0 18px 38px rgba(8,100,125,.08)}.system-icon{display:grid;width:42px;height:42px;margin-bottom:1.45rem;place-items:center;border:1px solid #d5ebf0;border-radius:12px;background:#eff8fa;color:var(--blue-dark);font-size:1.1rem;font-weight:850}.system-card h3{margin-bottom:.55rem;font-size:1.15rem}.system-card p{margin-bottom:0;color:var(--muted);font-size:.92rem}.approach{background:#fff}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}.feature{min-height:235px;padding:1.8rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}.feature-number{display:block;margin-bottom:3.6rem;color:var(--blue-dark);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.76rem;letter-spacing:.04em}.feature h3{margin-bottom:.55rem;font-size:1.25rem}.feature p{margin:0;color:var(--muted);font-size:.93rem}.roadmap{border-top:1px solid var(--line);background:var(--surface)}.process{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.process-card{padding:1.8rem;border:1px solid var(--line);border-radius:.85rem;background:#fff}.process-card small{display:block;margin-bottom:2.4rem;color:var(--blue-dark);font-size:.72rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase}.process-card h3{margin-bottom:.55rem;font-size:1.25rem}.process-card p{margin:0;color:var(--muted)}footer{padding:2rem 0;background:#17252b;color:#c8d6da}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}.footer-inner p{margin:0;font-size:.84rem}.footer-links{display:flex;flex-wrap:wrap;gap:1.4rem}.footer-links a{color:#e6eff1;font-size:.85rem;text-decoration:none}.footer-links a:hover{color:var(--blue)}:focus-visible{outline:3px solid var(--blue-dark);outline-offset:3px}
+    @media(max-width:900px){.wrap{width:min(var(--display),calc(100% - 2rem))}.hero-inner{min-height:auto;grid-template-columns:1fr;gap:2.5rem;padding-block:4.5rem}.printer-visual{min-height:400px}.technology-layout{grid-template-columns:1fr;gap:2.5rem}.architecture-grid,.feature-grid,.process{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.site-header{height:auto}.nav{min-height:68px;gap:.75rem}.brand{gap:.45rem;font-size:.88rem}.brand-mark{width:34px;height:34px}.main-nav{gap:0}.main-nav a{padding:.5rem .4rem;font-size:.76rem}.main-nav a:first-child{display:none}.hero-inner{padding-block:3.5rem}h1{font-size:clamp(3rem,13vw,4rem)}.printer-visual{min-height:340px}.printer-frame{width:62%;height:245px}.spec-inner{grid-template-columns:1fr;padding-block:.4rem}.spec,.spec:first-child{padding:1rem 0;border-right:0;border-bottom:1px solid var(--line)}.spec:last-child{border-bottom:0}section{padding:4.5rem 0}.nozzle-visual{min-height:320px}.architecture-grid,.feature-grid,.process{grid-template-columns:1fr}.system-card{min-height:auto}.feature{min-height:205px}.feature-number{margin-bottom:2.6rem}.footer-inner{align-items:flex-start;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="nav wrap">
+    <a class="brand" href="#top" aria-label="Panda Labs home">
+      <svg class="brand-mark" viewBox="0 0 100 100" role="img" aria-label="Panda Labs company icon"><path fill="#08acd2" d="M8 28 31 5h24L8 53zM39 28 62 5h24L51 40zM8 61l24-24 8 8L8 77zM53 51 92 8v45L76 69H47v26H31V67z"/><path fill="#08acd2" d="m61 59 16-16v11L67 64H56z"/><path fill="#303234" d="M8 95 31 72v23zM84 67l8-8v22L77 95H56V78h21z"/></svg>
+      <span class="brand-name">PANDA <span>LABS</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="#technology">Technology</a><a href="#architecture">Printer design</a><a href="#roadmap">Roadmap</a></nav>
+  </div></header>
+  <main id="main">
+    <section class="hero" id="top"><div class="hero-grid" aria-hidden="true"></div><div class="hero-inner wrap">
+      <div class="hero-copy"><span class="eyebrow">Desktop additive manufacturing</span><h1>Build the whole picture.<em>Print beyond limits.</em></h1><p>We’re exploring the design of complete desktop 3D printers—from the frame, motion, and thermal systems to an 18-nozzle platform built for multi-material work.</p><div class="actions"><a class="button" href="#architecture">Explore printer design</a><a class="button button-secondary" href="#technology">Discover the nozzle system</a></div></div>
+      <div class="printer-visual" role="img" aria-label="Concept illustration of a desktop 3D printer frame, build platform, and multi-nozzle toolhead"><div class="printer-frame" aria-hidden="true"><div class="frame-crossbar"></div><div class="toolhead"></div><div class="frame-bed"></div></div><div class="visual-caption" aria-hidden="true"><span>System concept</span><strong>Printer + toolhead</strong></div></div>
+    </div></section>
+    <div class="spec-bar" aria-label="Current design targets"><div class="spec-inner wrap"><div class="spec"><strong>18</strong><span>Independent nozzle positions</span></div><div class="spec"><strong>~0.5 s</strong><span>Target selection cycle</span></div><div class="spec"><strong>1</strong><span>Integrated printer platform</span></div></div></div>
+    <section id="technology"><div class="technology-layout wrap">
+      <div class="nozzle-visual" role="img" aria-label="Abstract diagram of a circular multi-nozzle arrangement"><div class="nozzle-ring" aria-hidden="true"></div><span class="nozzle-label">Conceptual multi-nozzle arrangement</span></div>
+      <div class="copy"><span class="kicker">Multi-material technology</span><h2>Designed around nozzle selection, not nozzle swapping.</h2><p>Traditional multi-material printing can involve repeated filament exchanges and purging. Panda Labs is exploring dedicated nozzle positions for different materials, colours, or nozzle sizes, with a selection mechanism intended to reduce interruptions during a print.</p><p>This nozzle concept is one part of a larger printer design. It must work in concert with the toolhead, frame, motion system, build surface, thermal management, and control electronics.</p><a class="text-link" href="#architecture">See the complete printer design <span aria-hidden="true">→</span></a></div>
+    </div></section>
+    <section class="architecture" id="architecture"><div class="wrap">
+      <div class="section-heading"><span class="kicker">The complete machine</span><h2>A printer is more than its toolhead.</h2><p>We consider the complete system: structural design, accurate motion, reliable extrusion, thermal behaviour, and the electronics that bring each subsystem together. These are engineering areas under development—not finished product specifications.</p></div>
+      <div class="architecture-grid">
+        <article class="system-card"><span class="system-icon" aria-hidden="true">01</span><h3>Frame &amp; structure</h3><p>Explore a rigid, serviceable frame that supports alignment and stability throughout the build volume.</p></article>
+        <article class="system-card"><span class="system-icon" aria-hidden="true">02</span><h3>Motion system</h3><p>Develop motion architecture around smooth travel, repeatable positioning, and manageable calibration.</p></article>
+        <article class="system-card"><span class="system-icon" aria-hidden="true">03</span><h3>Build platform</h3><p>Consider build-surface attachment, leveling, and thermal consistency as part of the full printer design.</p></article>
+        <article class="system-card"><span class="system-icon" aria-hidden="true">04</span><h3>Extrusion &amp; toolhead</h3><p>Integrate nozzle selection, material routing, heating, and access for maintenance into a practical toolhead.</p></article>
+        <article class="system-card"><span class="system-icon" aria-hidden="true">05</span><h3>Thermal management</h3><p>Evaluate heat delivery, cooling, and temperature stability across the build area and print components.</p></article>
+        <article class="system-card"><span class="system-icon" aria-hidden="true">06</span><h3>Electronics &amp; control</h3><p>Plan the control, sensing, wiring, and safety interfaces needed to coordinate a multi-system machine.</p></article>
+      </div>
+    </div></section>
+    <section class="approach" id="approach"><div class="wrap">
+      <div class="section-heading"><span class="kicker">Engineering priorities</span><h2>Designed as one coherent platform.</h2><p>Our development goals balance the printer’s mechanical foundation with the flexibility of a multi-material toolhead.</p></div>
+      <div class="feature-grid"><article class="feature"><span class="feature-number">01 / INTEGRATION</span><h3>System-level design</h3><p>Connect frame, movement, extrusion, thermal design, and controls rather than treating components in isolation.</p></article><article class="feature"><span class="feature-number">02 / FLEXIBILITY</span><h3>Material diversity</h3><p>Make room for different colours, polymers, and nozzle diameters within a single printer concept.</p></article><article class="feature"><span class="feature-number">03 / VALIDATION</span><h3>Measured iteration</h3><p>Use prototype testing to guide improvements to alignment, thermal behaviour, speed, and repeatability.</p></article></div>
+    </div></section>
+    <section class="roadmap" id="roadmap"><div class="wrap">
+      <div class="section-heading"><span class="kicker">Development roadmap</span><h2>From architecture to a validated machine.</h2><p>We’re approaching printer development in stages, building engineering evidence before making performance claims.</p></div>
+      <div class="process"><article class="process-card"><small>Phase 01 · Now</small><h3>Architecture &amp; mechanism</h3><p>Refine the printer layout, 18-nozzle selection concept, and core mechanical constraints in CAD.</p></article><article class="process-card"><small>Phase 02 · Next</small><h3>Integrated prototype</h3><p>Fabricate and assemble a test platform for the frame, motion, toolhead, and supporting systems.</p></article><article class="process-card"><small>Phase 03 · Then</small><h3>Test &amp; refine</h3><p>Measure accuracy, thermal behaviour, reliability, and print performance to inform the next iteration.</p></article></div>
+    </div></section>
+  </main>
+  <footer><div class="footer-inner wrap"><p>© 2026 Panda Labs. Concept development stage.</p><div class="footer-links"><a href="#technology">Technology</a><a href="#architecture">Printer design</a><a href="https://github.com/287949/PandaLabs.github.io">GitHub</a></div></div></footer>
+</body>
 </html>
